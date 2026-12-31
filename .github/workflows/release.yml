@@ -54,15 +54,28 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: v__VERSION__
-          releaseName: "Reforma v__VERSION__"
+          releaseName: "Reforma v__VERSION__ — Free 100% Offline File Converter (Windows, macOS & Linux)"
           releaseBody: |
-            ## Reforma v__VERSION__ — by SoftwareBrotherHood
+            **Reforma v__VERSION__** is a free, MIT open-source, **100% offline cross-platform file converter** by **SoftwareBrotherHood** (built with Rust & Tauri v2, ~8 MB Windows installer). Convert images, SVGs, PDFs, Office/Markdown documents, EPUB e-books, subtitles (SRT/VTT/ASS), ZIP/CBZ archives, and CSV/XLSX/JSON/YAML/TOML spreadsheets strictly on your device—with zero cloud uploads, zero telemetry, and native OS right-click context menus.
 
-            100% local, privacy-first document, image, PDF, e-book (EPUB), subtitle (SRT/VTT/ASS), archive (ZIP/CBZ), and spreadsheet/data converter with native **Microsoft Fluent 2 (Windows)**, **Apple HIG (macOS)**, and **GNOME Adwaita (Linux)** interfaces.
+            ### Choose Your Installer
+            - **Windows 10 & 11 (Microsoft Fluent 2 UI):** `Reforma___VERSION___x64-setup.exe` (recommended) or `Reforma___VERSION___x64_en-US.msi`
+            - **macOS Apple Silicon M1–M4 (Apple HIG UI):** `Reforma___VERSION___aarch64.dmg`
+            - **macOS Intel (Apple HIG UI):** `Reforma___VERSION___x64.dmg`
+            - **Linux (GNOME Adwaita UI):** `.deb` (Debian/Ubuntu), `.rpm` (Fedora/RHEL), or `.AppImage` (universal)
 
-            - **Website:** https://softwarebrotherhood.github.io/reforma/
+            ### Key Highlights
+            - **100% Offline & Private:** Zero uploads, zero accounts, EXIF/GPS metadata stripping, and safe **Replace Original via Recycle Bin / Trash**.
+            - **Built-in Tier 1 Rust Engines:** Raster images (`PNG/JPG/WebP/GIF/BMP/TIFF/ICO/QOI`) + **Target-Size Shrink** (250 KB / 8 MB Discord / 16 MB WhatsApp), `SVG`, Pure-Rust **Hayro PDF Studio** (`PDF ↔ PNG/JPG/WebP`, Merge, Split, Extract Text), `MD/HTML/TXT/DOCX`, `EPUB 3.0`, `SRT/VTT/ASS`, `ZIP/CBZ`, and `CSV/XLSX/JSON/YAML/TOML`.
+            - **Tier 2 Local Power Engines:** Auto-detects local **LibreOffice** (short-path hardened) and **Pandoc** for full Office suites (`DOCX/XLSX/PPTX/ODT/RTF`).
+            - **Native OS Context Menus & Quick Reforma (`Ctrl+Alt+R` / `Cmd+Option+R`):** Right-click conversion in Windows Explorer, macOS Finder Quick Actions, and Linux (Dolphin, Nautilus, Nemo, Thunar).
+            - **JSON CLI & AI Agent Skill:** Headless `reforma capabilities --json`, `targets`, and `convert --json` with 1-click skill installation for Antigravity, Claude Code, Codex, and Cursor, plus **True Portable Mode** (`reforma.portable`).
+
+            ### Links & Support
+            - **Official Website:** https://softwarebrotherhood.github.io/reforma/
+            - **AI / LLM Documentation:** https://softwarebrotherhood.github.io/reforma/llms.txt
             - **Support SoftwareBrotherHood on Ko-fi:** https://ko-fi.com/softwarebrotherhood
-            - **Privacy Guarantee:** Zero cloud uploads, zero telemetry, MIT Open Source.
+            - **Star Reforma on GitHub:** https://github.com/softwarebrotherhood/reforma
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
