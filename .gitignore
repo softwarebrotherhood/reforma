@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+dist/
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Portable runtime data & environment secrets
+reforma.portable
+data/
+.env
+.env.*
+
+# Test outputs & diagnostics (never push test results)
+coverage/
+test-results/
+playwright-report/
+*.lcov
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private local research & strategy notes (never pushed to GitHub)
+.local-notes/
+*.local.md

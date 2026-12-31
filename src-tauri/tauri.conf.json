@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Reforma",
+  "version": "0.2.0",
+  "identifier": "org.softwarebrotherhood.reforma",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Reforma",
+        "width": 1160,
+        "height": 770,
+        "minWidth": 900,
+        "minHeight": 610,
+        "resizable": true,
+        "center": true,
+        "decorations": true
+      },
+      {
+        "label": "quick-hud",
+        "title": "Quick Reforma",
+        "url": "/?mode=hud",
+        "width": 440,
+        "height": 440,
+        "resizable": false,
+        "visible": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "decorations": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "SoftwareBrotherHood",
+    "shortDescription": "100% local, privacy-first document, image, ebook, subtitle, archive, and data converter",
+    "longDescription": "Reforma is a free, open-source cross-platform tool by SoftwareBrotherHood for offline conversion of images, PDFs, documents, ebooks, subtitles, archives, and structured data with OS right-click menu and system tray support.",
+    "category": "Utility",
+    "fileAssociations": [
+      {
+        "ext": [
+          "png", "jpg", "jpeg", "webp", "gif", "bmp", "tiff", "ico", "svg", "qoi",
+          "pdf", "md", "html", "txt", "docx", "doc", "pptx", "ppt", "odt", "odp", "rtf", "epub",
+          "csv", "json", "yaml", "yml", "toml", "xlsx", "xls", "ods",
+          "srt", "vtt", "ass", "ssa", "zip", "cbz"
+        ],
+        "name": "Reforma Convertible File",
+        "description": "Convert locally with Reforma",
+        "role": "Viewer"
+      }
+    ]
+  }
+}

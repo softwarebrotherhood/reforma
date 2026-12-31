@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for LocalMorph main studio and quick-hud windows",
+  "windows": ["main", "quick-hud"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:window:allow-center",
+    "core:window:allow-close",
+    "dialog:default",
+    "notification:default",
+    "opener:default",
+    "global-shortcut:default",
+    "fs:default"
+  ]
+}

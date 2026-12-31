@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  privacy-hygiene:
+    name: Privacy & Repo Hygiene Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify no private notes, env files, or test logs are tracked
+        run: |
+          if git ls-files | grep -E '(\.local-notes/|\.local\.md$|\.env($|\.)|test-results/|coverage/|\.log$)'; then
+            echo "ERROR: Private or test-result files must never be committed!"
+            exit 1
+          fi
+          echo "Repo hygiene check passed."
+
+  frontend:
+    name: Frontend Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  rust-backend:
+    name: Rust Backend Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux Tauri dependencies
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Ensure frontend dist directory exists for tauri-build
+        shell: bash
+        run: mkdir -p dist
+      - name: Run Rust unit & integration tests
+        working-directory: src-tauri
+        run: cargo test --lib -- --nocapture

@@ -1,0 +1,23 @@
+name: Format Request
+description: Request support for a new offline file format or conversion pair
+labels: ["enhancement", "format"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source Format(s)
+      placeholder: "e.g. HEIC, AVIF, ODT, FB2"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target Format(s)
+      placeholder: "e.g. PNG, WebP, PDF, Markdown"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Use Case & Notes
+      description: Tell us why this conversion helps your workflow and whether a pure-Rust crate or local CLI engine exists for it.

@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug or conversion issue in Reforma
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux (Ubuntu / Debian)
+        - Linux (Fedora / Arch / Other)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Reforma Version
+      placeholder: "e.g. 0.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Please describe the bug and which source/target formats were involved (do not attach private files).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Drop file.ext into Reforma
+        2. Select target format ...
+        3. Click Convert
