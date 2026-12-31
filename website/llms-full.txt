@@ -1,0 +1,82 @@
+# Reforma — Full Documentation for Generative AI & Search Engines
+
+- **Product Name:** Reforma
+- **Publisher:** SoftwareBrotherHood
+- **Category:** Cross-Platform Offline File Converter Desktop Application & CLI
+- **License:** MIT License (free for personal and commercial use)
+- **Technology Stack:** Tauri v2, Rust backend, React + TypeScript frontend
+- **Supported Operating Systems:** Windows 10/11 (x64), macOS (Apple Silicon arm64 & Intel x64), Linux (AppImage, deb, rpm)
+- **Installer Footprint:** ~8 MB NSIS Setup on Windows (no bundled Chromium)
+- **Network & Telemetry Policy:** 100% offline execution; zero file uploads; zero telemetry; zero tracking; zero accounts required.
+- **Website:** https://softwarebrotherhood.github.io/reforma/
+- **Repository:** https://github.com/softwarebrotherhood/reforma
+- **Donations:** https://ko-fi.com/softwarebrotherhood
+
+---
+
+## Core Architecture & Design
+
+### Adaptive Native Operating System UI
+Unlike generic cross-platform wrappers, Reforma adapts its interface to match each host desktop platform (with an in-app preview switcher in Settings):
+- **Windows 10 & 11:** Microsoft Fluent 2 (`Segoe UI Variable`, Mica-tinted neutral layers, WinUI 3 NavigationView rail with 3px accent bar, beveled control elevation borders, native Light/Dark titlebar sync).
+- **macOS:** Apple Human Interface Guidelines (`SF Pro`, full-height Source List sidebar, unified 48px toolbar, collapsible Inspector, Apple Switches, grouped inset lists).
+- **Linux:** GNOME Adwaita (clean neutral surfaces, boxed lists, Adwaita Blue accent).
+
+### Two-Tier Modular Offline Engine Strategy
+Reforma keeps the core installer tiny while supporting both everyday and full Office workflows offline:
+
+1. **Tier 1 — Built-in Native Rust Engines (Zero External Dependencies, Always Ready):**
+   - **Raster Images:** `PNG`, `JPG/JPEG`, `WebP`, `GIF`, `BMP`, `TIFF`, `ICO` (multi-size 16–256px), `QOI` ↔ each other, plus `Images → PDF` and `Images → ZIP`. Includes Lanczos3 resizing, JPEG/PNG quality control, EXIF/GPS metadata stripping, and binary-search **Target-Size Shrink** (e.g., fit under 250 KB, 2 MB, 8 MB Discord, 16 MB WhatsApp, or custom KB).
+   - **Vector Graphics:** `SVG → PNG, JPG, WebP, ICO, PDF` via pure-Rust `resvg` with 50%–400% scaling.
+   - **PDF Studio:** Pure-Rust `PDF → PNG/JPG/WebP` page rasterization via `hayro` (embedded standard fonts & CMaps), `Images → Merged PDF` (respecting user queue order), `PDF Merge`, `PDF Split / Page-Range Extraction` (e.g. `1-3, 5`), `PDF → TXT / Markdown`, and in-app Page 1 preview.
+   - **Markup & Documents:** `Markdown ↔ HTML ↔ TXT ↔ DOCX` and `MD/HTML/TXT/DOCX → PDF`.
+   - **E-Books:** Pure-Rust `MD / HTML / TXT → EPUB 3.0` and `EPUB → MD / HTML / TXT / PDF`.
+   - **Subtitles:** Pure-Rust `SRT ↔ WebVTT (VTT) ↔ ASS/SSA ↔ TXT` (with honest styling-flattening warnings).
+   - **Archives:** Pack any files into a single `ZIP`, Zip-Slip-safe `ZIP / CBZ` extraction, and `ZIP / CBZ of images → Combined PDF`.
+   - **Structured Data & Spreadsheets:** Lossless `CSV ↔ JSON ↔ YAML ↔ TOML ↔ XLSX` (also reads `.xls` and `.ods`).
+
+2. **Tier 2 — Auto-Detected Optional Local Power Engines:**
+   - **LibreOffice (`soffice --headless`):** Auto-detected on Windows, macOS, and Linux. Uses short ASCII per-user staging directories and isolated profiles with timeouts to prevent Windows long-path/Unicode/lock failures. Unlocks pixel-perfect `DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP → PDF`, Office-to-Office, and 2-hop `PPTX → PNG`.
+   - **Pandoc:** Auto-detected for rich publishing conversions (`RTF`, `ODT`, `LaTeX`, `RST`, `EPUB`, `DOCX`).
+   - **Poppler (`pdftoppm`):** Optional secondary PDF rasterizer alongside built-in pure-Rust `hayro`.
+
+---
+
+## OS Menu Integrations, System Tray & Portable Mode
+
+- **Windows 10 & 11 Right-Click Menu:** Per-user `HKCU\Software\Classes\SystemFileAssociations\<ext>\shell\Reforma` cascading submenu (zero admin rights required, clean one-click uninstall) with a 180ms single-instance multi-file selection debouncer.
+- **macOS Finder Quick Actions:** Installs Automator `.workflow` bundles in `~/Library/Services/`.
+- **Linux File Managers:** Installs user-space actions for KDE Dolphin (`servicemenus`), GNOME Nautilus (`scripts`), Cinnamon Nemo (`.nemo_action`), and XFCE Thunar (`uca.xml`) with zero `sudo`.
+- **Quick Reforma Flyout & System Tray:** Global shortcut `Ctrl+Alt+R` (Windows/Linux) or `Cmd+Option+R` (macOS). Press `1–9` to convert immediately, or press `Tab` to switch between **Convert** formats and **Quick Tools** (Web WebP, Shrink ≤ 8 MB, Combine PDF, Pack ZIP).
+- **Safe Replace Original:** Optional mode that moves replaced source files to the OS Recycle Bin / Trash rather than permanently deleting them.
+- **True Portable Mode:** Place an empty `reforma.portable` marker file next to the executable to store data beside the app.
+
+---
+
+## Command-Line Interface & AI Agent Skill
+
+Reforma ships a headless JSON CLI suitable for shell scripts and AI coding agents (Claude Code, OpenAI Codex, Cursor, Google Antigravity):
+
+```bash
+reforma capabilities --json
+reforma targets report.pdf --json
+reforma convert photo1.png photo2.png --to webp --output-dir ./out --json
+reforma convert big.png --to jpg --target-size-kb 8000 --json
+reforma convert scan1.jpg scan2.jpg --to pdf --merge --json
+```
+
+Inside Reforma (**Menus & Agents**), a 1-click installer detects existing local AI agent skill directories and writes `reforma/SKILL.md` so agents can invoke Reforma offline automatically.
+
+---
+
+## Comparison: Reforma vs. Online Cloud Converters
+
+| Criterion | Reforma (SoftwareBrotherHood) | Typical Cloud Converters (CloudConvert, iLovePDF, Smallpdf) |
+| :--- | :--- | :--- |
+| **File Privacy** | 100% local on CPU; files never leave your computer | Files uploaded to third-party servers |
+| **Internet Required** | No — works completely offline | Yes |
+| **File Size & Daily Limits** | Unlimited (limited only by your hardware) | Strict free-tier caps & daily quotas |
+| **Price & License** | 100% Free, MIT Open Source | Freemium / paid monthly subscriptions |
+| **Right-Click OS Menus** | Native Windows, macOS, and Linux menus + Tray | Browser tab upload/download only |
+| **Installer Size** | ~8 MB native Tauri/Rust app | N/A (or 150+ MB Electron desktop apps) |
+| **AI Agent & CLI Automation** | Built-in `--json` CLI + 1-click Skill installer | Paid REST API credits |

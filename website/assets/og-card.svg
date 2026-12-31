@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#EFF3F8"/>
+    </linearGradient>
+    <linearGradient id="iconTile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0078D4"/>
+      <stop offset="100%" stop-color="#005A9E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#cardBg)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Top accent bar -->
+  <rect x="28" y="28" width="1144" height="8" rx="4" fill="#0067C0"/>
+
+  <!-- Brand Icon -->
+  <g transform="translate(88, 108)">
+    <rect width="92" height="92" rx="22" fill="url(#iconTile)"/>
+    <rect x="19" y="18" width="35" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.32"/>
+    <rect x="38" y="29" width="35" height="44" rx="6" fill="#FFFFFF"/>
+    <circle cx="49" cy="43" r="4.5" fill="#0078D4"/>
+    <path d="M43 65 L52 52 L59 60 L63 54 L68 65 Z" fill="#0067C0"/>
+  </g>
+
+  <!-- Title & Brand -->
+  <text x="204" y="152" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#141416">Reforma</text>
+  <text x="206" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#52525B">by SoftwareBrotherHood · Free &amp; Open Source (MIT)</text>
+
+  <!-- Main Value Headline -->
+  <text x="88" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#141416">100% Local Offline File Converter</text>
+  <text x="88" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" fill="#52525B">Convert Images, PDFs, Office Docs, EPUB E-Books, Subtitles, ZIP &amp; Data</text>
+  <text x="88" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="400" fill="#52525B">strictly on your device — zero uploads, zero telemetry, ~8 MB installer.</text>
+
+  <!-- Platform & Feature Pills -->
+  <g transform="translate(88, 444)" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">
+    <rect x="0" y="0" width="224" height="46" rx="10" fill="#EBF4FC" stroke="#B6D6F2"/>
+    <text x="112" y="30" text-anchor="middle" fill="#005A9E">Windows · Fluent 2</text>
+
+    <rect x="242" y="0" width="218" height="46" rx="10" fill="#EBF4FC" stroke="#B6D6F2"/>
+    <text x="351" y="30" text-anchor="middle" fill="#005A9E">macOS · Apple HIG</text>
+
+    <rect x="478" y="0" width="194" height="46" rx="10" fill="#EBF4FC" stroke="#B6D6F2"/>
+    <text x="575" y="30" text-anchor="middle" fill="#005A9E">Linux · Adwaita</text>
+
+    <rect x="690" y="0" width="224" height="46" rx="10" fill="#E7F6E7" stroke="#A6DCA6"/>
+    <text x="802" y="30" text-anchor="middle" fill="#0F7B0F">100% Offline Rust</text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="88" y="556" font-family="Consolas, monospace" font-size="20" fill="#71717A">softwarebrotherhood.github.io/reforma</text>
+  <text x="1112" y="556" text-anchor="end" font-family="Consolas, monospace" font-size="20" fill="#0067C0">github.com/softwarebrotherhood/reforma</text>
+</svg>

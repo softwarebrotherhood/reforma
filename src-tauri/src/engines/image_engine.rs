@@ -66,6 +66,7 @@ pub fn rasterize_svg(path: &Path, scale_percent: u32) -> Result<DynamicImage> {
     let svg_data = fs::read(path).with_context(|| format!("Failed to read SVG {:?}", path))?;
     let mut opt = resvg::usvg::Options::default();
     opt.resources_dir = path.parent().map(|p| p.to_path_buf());
+    opt.fontdb_mut().load_system_fonts();
 
     let tree = resvg::usvg::Tree::from_data(&svg_data, &opt)
         .map_err(|e| anyhow!("Invalid SVG document: {}", e))?;

@@ -3,26 +3,208 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reforma — 100% Local Offline File Converter by SoftwareBrotherHood</title>
+    <title>Reforma — Free 100% Offline File Converter (PDF, Image, Office, EPUB, SRT, Data) | SoftwareBrotherHood</title>
     <meta
       name="description"
-      content="Free, open-source, 100% local document, image, PDF, e-book, subtitle, archive, and data converter for Windows, macOS, and Linux. Zero cloud uploads, zero telemetry."
+      content="Reforma is a free, MIT open-source, 100% offline file converter for Windows, macOS, and Linux. Convert PNG, JPG, WebP, SVG, PDF, DOCX, XLSX, EPUB, SRT/VTT subtitles, ZIP/CBZ, CSV, and JSON locally with zero uploads, native OS right-click menus, and a ~8 MB Rust footprint."
     />
-    <meta property="og:title" content="Reforma — 100% Local Offline File Converter" />
+    <meta
+      name="keywords"
+      content="offline file converter, free pdf converter offline, image converter windows mac linux, open source file converter, ilovepdf offline alternative, cloudconvert offline alternative, png to webp offline, merge images to pdf offline, epub converter, srt to vtt converter, csv to xlsx converter, tauri rust desktop app, fluent 2, apple hig, reforma, softwarebrotherhood"
+    />
+    <meta name="author" content="SoftwareBrotherHood" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0067C0" />
+
+    <link rel="canonical" href="https://softwarebrotherhood.github.io/reforma/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://softwarebrotherhood.github.io/reforma/llms.txt"
+      title="LLM-friendly summary (llms.txt)"
+    />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Reforma by SoftwareBrotherHood" />
+    <meta property="og:url" content="https://softwarebrotherhood.github.io/reforma/" />
+    <meta
+      property="og:title"
+      content="Reforma — Free 100% Local Offline File Converter for Windows, macOS & Linux"
+    />
     <meta
       property="og:description"
-      content="Convert images, PDFs, Office docs, EPUB e-books, SRT/VTT subtitles, ZIP archives, and spreadsheets offline with native Windows Fluent 2 & macOS Apple HIG design."
+      content="Convert images, PDFs, Office documents, EPUB e-books, subtitles, ZIP archives, and spreadsheets strictly on your device. Zero cloud uploads, native right-click menus, MIT open source."
     />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <meta
+      property="og:image"
+      content="https://softwarebrotherhood.github.io/reforma/assets/og-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Reforma 100% Local Offline File Converter preview card" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Reforma — Free 100% Local Offline File Converter"
+    />
+    <meta
+      name="twitter:description"
+      content="Open-source ~8 MB Rust desktop converter for Windows (Fluent 2), macOS (Apple HIG), and Linux (Adwaita). Convert PDF, images, docs, EPUB, subtitles & data offline."
+    />
+    <meta
+      name="twitter:image"
+      content="https://softwarebrotherhood.github.io/reforma/assets/og-card.png"
+    />
+
     <link rel="stylesheet" href="styles.css" />
+
+    <!-- JSON-LD Structured Data for Google Search & Generative AI Engines (GEO/AEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Reforma",
+            "alternateName": "Reforma Offline File Converter",
+            "url": "https://softwarebrotherhood.github.io/reforma/",
+            "downloadUrl": "https://github.com/softwarebrotherhood/reforma/releases/latest",
+            "codeRepository": "https://github.com/softwarebrotherhood/reforma",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "File Converter",
+            "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+            "softwareVersion": "0.2.0",
+            "fileSize": "8MB",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "SoftwareBrotherHood",
+              "url": "https://github.com/softwarebrotherhood",
+              "sameAs": [
+                "https://github.com/softwarebrotherhood",
+                "https://ko-fi.com/softwarebrotherhood"
+              ]
+            },
+            "description": "Free, open-source (MIT), 100% offline cross-platform desktop file converter built with Rust and Tauri v2. Converts images, SVGs, PDFs, Office and Markdown documents, EPUB e-books, subtitles, ZIP/CBZ archives, and CSV/XLSX/JSON/YAML/TOML data locally with native OS right-click context menus.",
+            "featureList": [
+              "100% local offline execution with zero cloud uploads and zero telemetry",
+              "Native Microsoft Fluent 2 UI on Windows, Apple HIG on macOS, and GNOME Adwaita on Linux",
+              "Built-in pure-Rust Image, SVG, multi-size ICO, and Target-Size Shrink engine",
+              "Pure-Rust PDF Studio powered by Hayro (PDF to PNG/JPG/WebP, Images to PDF, Merge, Split, Extract Text)",
+              "Native EPUB 3.0 e-book converter, SRT/VTT/ASS subtitle converter, and ZIP/CBZ archive engine",
+              "Lossless CSV, JSON, YAML, TOML, and XLSX spreadsheet conversion",
+              "Optional auto-detected LibreOffice and Pandoc support for full Office suites",
+              "Right-click OS context menus for Windows Explorer, macOS Finder, and Linux file managers",
+              "System tray Quick Reforma flyout with global keyboard shortcut",
+              "Machine-readable JSON CLI and 1-click AI Agent Skill installer"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Reforma really 100% offline and private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every conversion in Reforma runs locally on your computer's CPU using compiled Rust engines (and optional locally installed LibreOffice or Pandoc). Reforma makes zero network requests, uploads zero files, requires no account, and strips EXIF/GPS camera metadata from images by default."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Reforma compare to online converters like CloudConvert, iLovePDF, or Smallpdf?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Unlike cloud converters that upload your private documents to remote servers and enforce daily quotas or file-size limits, Reforma runs entirely offline on Windows, macOS, and Linux with unlimited batch conversions, zero subscriptions, and native right-click context menu integration."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Reforma work on Windows 11, macOS, and Linux?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Reforma ships native installers for Windows 10/11 (.exe and .msi with Microsoft Fluent 2 UI), macOS Apple Silicon and Intel (.dmg with Apple HIG UI), and Linux (.AppImage, .deb, .rpm with GNOME Adwaita UI)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I convert files from my right-click context menu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the Menus & Agents tab inside Reforma and click Install context menu. It registers per-user menus with zero admin or sudo prompts: cascading submenus in Windows Explorer (HKCU), Finder Quick Actions on macOS, and service menus for KDE Dolphin, GNOME Nautilus, Cinnamon Nemo, and XFCE Thunar on Linux."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Reforma convert images to PDF, PDF to PNG, EPUB e-books, and SRT subtitles without internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. All of these are built directly into Reforma's Tier 1 pure-Rust engines—including multi-image PDF merging with custom page order, pure-Rust Hayro PDF-to-image rendering, target-size image shrinking (e.g. under 8 MB for Discord), EPUB 3.0 generation, SRT/VTT/ASS subtitle conversion, ZIP/CBZ packing/extracting, and CSV/XLSX/JSON/YAML/TOML conversion."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can AI coding agents like Claude Code, Codex, Cursor, or Antigravity use Reforma?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Reforma includes a headless JSON CLI (reforma capabilities --json, reforma targets, reforma convert --json) and a built-in 1-click Connect to AI Agent installer that configures SKILL.md for detected local agent skill directories."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Reforma free for both personal and commercial use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Reforma is released by SoftwareBrotherHood under the permissive MIT License, making it 100% free and open-source for both personal and commercial use."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to convert files offline locally with Reforma",
+            "description": "Convert documents, images, PDFs, e-books, subtitles, archives, and data offline in three steps.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Drop or right-click your files",
+                "text": "Drag one or more files into Reforma, press Ctrl+Alt+R (Cmd+Option+R on macOS) for Quick Reforma, or right-click files directly in your OS file manager."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Pick your output format and optional controls",
+                "text": "Select a target format such as WebP, PDF, PNG, XLSX, EPUB, VTT, or ZIP. Optionally adjust quality, target KB/MB size shrink, PDF merge order, or EXIF stripping."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Convert locally and preview",
+                "text": "Click Convert to process files on your CPU in milliseconds, preview outputs inline, or reveal them directly in Explorer or Finder."
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <!-- Sticky Header -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#" class="brand">
-          <img src="assets/logo.svg" alt="Reforma logo" />
+          <img src="assets/logo.svg" alt="Reforma logo" width="28" height="28" />
           <span>Reforma</span>
           <span class="brand-sub">by SoftwareBrotherHood</span>
         </a>
@@ -30,8 +212,10 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="#features">Features</a>
           <a href="#formats">Formats</a>
+          <a href="#compare">Compare</a>
           <a href="#menus">OS Menus</a>
           <a href="#cli">CLI &amp; Agents</a>
+          <a href="#faq">FAQ</a>
           <a href="#download">Download</a>
         </nav>
 
@@ -78,9 +262,10 @@
             </div>
             <h1>Convert documents, images &amp; data strictly on your device.</h1>
             <p class="hero-lead">
-              Reforma is a lightweight (~8 MB) cross-platform desktop app built with Rust &amp;
-              Tauri v2. Native right-click menus, pure-Rust PDF rendering, instant target-size
-              shrinking, and zero cloud uploads.
+              <strong>Reforma</strong> is a free, open-source (~8 MB) offline file converter for
+              <strong>Windows, macOS, and Linux</strong> built with Rust &amp; Tauri v2. Convert
+              images, PDFs, Office docs, EPUB e-books, subtitles, ZIP archives, and spreadsheets
+              locally—with native OS right-click menus and zero cloud uploads.
             </p>
             <div class="hero-cta">
               <a
@@ -122,7 +307,7 @@
             </div>
           </div>
 
-          <div class="mock-window" id="mock-window" data-os="fluent">
+          <div class="mock-window" id="mock-window" data-os="fluent" aria-label="Interactive Reforma desktop interface preview">
             <div class="mock-titlebar">
               <div class="traffic-lights">
                 <span class="tl tl-red"></span>
@@ -136,7 +321,6 @@
             </div>
 
             <div class="mock-body">
-              <!-- Sidebar -->
               <div class="mock-sidebar">
                 <div>
                   <div class="mock-nav-item active"><span>Convert</span><span class="mono">3</span></div>
@@ -151,7 +335,6 @@
                 </div>
               </div>
 
-              <!-- Queue & Interactive Format Picker -->
               <div class="mock-main">
                 <div class="mock-list">
                   <div class="mock-row">
@@ -216,7 +399,6 @@
                 </div>
               </div>
 
-              <!-- Inspector -->
               <div class="mock-inspector">
                 <div style="font-weight: 650; margin-bottom: 8px">Inspector</div>
                 <div class="mock-kv"><span>Quality</span><span class="mono">85%</span></div>
@@ -241,34 +423,34 @@
           </div>
 
           <div class="grid-4">
-            <div class="card">
+            <article class="card">
               <h3>100% Local &amp; Private</h3>
               <p>
                 Everything executes on your local CPU. Strips EXIF/GPS camera metadata by default,
                 supports safe Recycle Bin / Trash replace, and makes zero network requests.
               </p>
-            </div>
-            <div class="card">
+            </article>
+            <article class="card">
               <h3>Adaptive Native UI</h3>
               <p>
                 Automatically renders Microsoft Fluent 2 on Windows 11, Apple HIG on macOS, and
                 GNOME Adwaita on Linux—synced to your real OS titlebar theme.
               </p>
-            </div>
-            <div class="card">
+            </article>
+            <article class="card">
               <h3>Two-Tier Engines</h3>
               <p>
                 Tier 1 pure-Rust engines work out of the box in an ~8 MB installer. Auto-detects
                 local Pandoc &amp; LibreOffice (short-path hardened) for full Office suites.
               </p>
-            </div>
-            <div class="card">
+            </article>
+            <article class="card">
               <h3>Power-User Workflow</h3>
               <p>
                 Remembers target formats per extension, reorders PDF merge queues, shrinks images to
                 exact KB/MB targets, previews outputs inline, and supports True Portable Mode.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -316,6 +498,74 @@
         </div>
       </section>
 
+      <!-- Factual Comparison Table (SEO + GEO High-Intent Comparison) -->
+      <section class="band" id="compare">
+        <div class="container">
+          <div class="section-header">
+            <h2>Reforma vs. Online Cloud Converters &amp; Heavy Wrappers</h2>
+            <p>
+              Why teams, privacy-conscious professionals, and developers choose a native offline
+              desktop converter over browser upload sites.
+            </p>
+          </div>
+
+          <table class="format-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Reforma (SoftwareBrotherHood)</th>
+                <th>Online Cloud Sites (iLovePDF / CloudConvert)</th>
+                <th>Typical Electron Apps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>File Privacy</strong></td>
+                <td><span class="tag tag-tier1">100% Local CPU · Zero Uploads</span></td>
+                <td>Uploaded to remote third-party servers</td>
+                <td>Local</td>
+              </tr>
+              <tr>
+                <td><strong>Works Offline</strong></td>
+                <td>Yes — zero internet required</td>
+                <td>No</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Installer Size</strong></td>
+                <td class="mono"><strong>~8 MB</strong> (Rust + Tauri v2)</td>
+                <td>Browser tab</td>
+                <td class="mono">150–400 MB (bundled Chromium)</td>
+              </tr>
+              <tr>
+                <td><strong>File Size &amp; Daily Quotas</strong></td>
+                <td>Unlimited (hardware-bound)</td>
+                <td>Strict free caps &amp; paywalls</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td><strong>OS Right-Click Context Menus</strong></td>
+                <td>Windows, macOS &amp; Linux + Tray flyout</td>
+                <td>None</td>
+                <td>Rarely cross-platform</td>
+              </tr>
+              <tr>
+                <td><strong>AI Agent &amp; CLI Automation</strong></td>
+                <td>Built-in <code class="mono">--json</code> CLI + 1-click Skill</td>
+                <td>Paid API credits</td>
+                <td>Usually GUI-only</td>
+              </tr>
+              <tr>
+                <td><strong>Price &amp; License</strong></td>
+                <td><strong>Free Forever · MIT Open Source</strong></td>
+                <td>Freemium / Monthly Subscription</td>
+                <td>Varies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- OS Menus & Quick Reforma -->
       <section class="band" id="menus">
         <div class="container">
@@ -328,7 +578,7 @@
           </div>
 
           <div class="grid-3">
-            <div class="card">
+            <article class="card">
               <span class="tag">Windows 10 &amp; 11</span>
               <h3 style="margin-top: 10px">Explorer Cascading Submenu</h3>
               <p>
@@ -336,8 +586,8 @@
                 under <code class="mono">HKCU</code> with 180ms multi-file selection batching and
                 one-click uninstall.
               </p>
-            </div>
-            <div class="card">
+            </article>
+            <article class="card">
               <span class="tag">macOS</span>
               <h3 style="margin-top: 10px">Finder Quick Actions</h3>
               <p>
@@ -345,15 +595,15 @@
                 <code class="mono">~/Library/Services</code> plus Menu Bar quick-drop and global
                 <code class="mono">Cmd+Option+R</code> flyout.
               </p>
-            </div>
-            <div class="card">
+            </article>
+            <article class="card">
               <span class="tag">Linux Desktops</span>
               <h3 style="margin-top: 10px">Dolphin, Nautilus, Nemo &amp; Thunar</h3>
               <p>
                 Auto-installs user-space service menus and scripts without <code class="mono">sudo</code>,
                 plus System Tray &amp; <code class="mono">Ctrl+Alt+R</code> Quick Reforma flyout.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -408,17 +658,103 @@ reforma convert scan1.jpg scan2.jpg --to pdf --merge --json</code></pre>
                   <strong>True Portable Mode</strong>.
                 </p>
               </div>
-              <div style="margin-top: 18px">
+              <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px">
                 <a
                   href="https://github.com/softwarebrotherhood/reforma#cli--ai-agent-automation"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn"
                 >
-                  Read CLI Documentation →
+                  CLI Documentation →
+                </a>
+                <a href="llms.txt" class="btn">
+                  llms.txt (AI Reference)
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section (Matches FAQPage JSON-LD for Google & AI Overviews) -->
+      <section class="band" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Clear answers on privacy, supported formats, OS integration, and licensing.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Is Reforma really 100% offline and private?</summary>
+              <p>
+                Yes. Every conversion runs locally on your CPU using compiled Rust engines (and
+                optional locally installed LibreOffice or Pandoc). Reforma makes zero network
+                requests, never uploads your files, requires no account, and strips EXIF/GPS camera
+                metadata from images by default.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does Reforma compare to online converters like CloudConvert, iLovePDF, or Smallpdf?</summary>
+              <p>
+                Online converters upload sensitive files to third-party servers and restrict you with
+                daily quotas, file-size limits, or monthly paywalls. Reforma runs strictly on your
+                device with unlimited local batches, native OS right-click menus, and zero cost
+                under the MIT License.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does Reforma work on Windows 11, macOS, and Linux?</summary>
+              <p>
+                Yes. Reforma ships native installers for Windows 10/11 (<code class="mono">.exe</code>
+                and <code class="mono">.msi</code> with Microsoft Fluent 2 UI), macOS Apple Silicon
+                &amp; Intel (<code class="mono">.dmg</code> with Apple HIG UI), and Linux
+                (<code class="mono">.AppImage</code>, <code class="mono">.deb</code>,
+                <code class="mono">.rpm</code> with GNOME Adwaita UI).
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do I convert files from my right-click context menu?</summary>
+              <p>
+                Open the <strong>Menus &amp; Agents</strong> tab in Reforma and click
+                <strong>Install context menu</strong>. It registers cleanly in user-space with zero
+                administrator or sudo elevation required: Windows Explorer cascading submenus
+                (<code class="mono">HKCU</code>), macOS Finder Quick Actions, and Linux service
+                menus for Dolphin, Nautilus, Nemo, and Thunar.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can Reforma convert images to PDF, PDF to PNG, EPUB e-books, and SRT subtitles without internet?</summary>
+              <p>
+                Yes—all of these run natively in Tier 1 pure Rust with zero extra software:
+                multi-image PDF combining with custom page order, pure-Rust Hayro PDF-to-image
+                rasterization, binary-search target-size image shrinking (e.g. under 8 MB for
+                Discord), EPUB 3.0 generation, SRT/VTT/ASS subtitle conversion, ZIP/CBZ
+                packing/extracting, and CSV/XLSX/JSON/YAML/TOML data conversion.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can AI coding agents (Claude Code, Codex, Cursor, Antigravity) automate Reforma?</summary>
+              <p>
+                Yes. Reforma includes a headless JSON CLI (<code class="mono">reforma capabilities --json</code>,
+                <code class="mono">reforma targets</code>, <code class="mono">reforma convert --json</code>)
+                plus a 1-click <strong>Connect to AI Agent</strong> installer inside Settings.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is Reforma free for both personal and commercial use?</summary>
+              <p>
+                Yes. Reforma is published by SoftwareBrotherHood under the permissive
+                <strong>MIT License</strong>—free forever for personal, educational, and commercial
+                use.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -539,9 +875,9 @@ reforma convert scan1.jpg scan2.jpg --to pdf --merge --json</code></pre>
           <a href="https://github.com/softwarebrotherhood/reforma/releases" target="_blank" rel="noopener noreferrer">
             Releases
           </a>
-          <a href="https://github.com/softwarebrotherhood/reforma/issues" target="_blank" rel="noopener noreferrer">
-            Issues
-          </a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="llms-full.txt">llms-full.txt</a>
+          <a href="sitemap.xml">Sitemap</a>
           <a href="https://ko-fi.com/softwarebrotherhood" target="_blank" rel="noopener noreferrer">
             Ko-fi
           </a>
