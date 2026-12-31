@@ -129,3 +129,76 @@ Reforma is 100% free, open-source, and offline with zero ads or telemetry. If Re
 ## License
 
 Free & open-source under the **MIT License** ([LICENSE](LICENSE)) — crafted by **SoftwareBrotherHood**.
+
+---
+
+## Credits & Open-Source Libraries
+
+Reforma is made possible by an extraordinary ecosystem of open-source projects, maintainers, and contributors. Thank you to everyone behind the libraries and tools we rely on:
+
+### Desktop Runtime & Native Rust Conversion Engines (Tier 1)
+
+| Library / Crate | Role in Reforma | License |
+| :--- | :--- | :--- |
+| [Rust](https://www.rust-lang.org/) | Core systems language powering all local Tier 1 engines | MIT / Apache-2.0 |
+| [Tauri v2](https://tauri.app/) & Official Plugins (`dialog`, `fs`, `notification`, `opener`, `single-instance`, `global-shortcut`) | Lightweight cross-platform desktop runtime, system tray, native titlebars & OS integration | MIT / Apache-2.0 |
+| [image (`image-rs`)](https://github.com/image-rs/image) | Raster decoding, encoding & Lanczos3 resizing (`PNG`, `JPG`, `WebP`, `GIF`, `BMP`, `TIFF`, `ICO`, `QOI`) | MIT / Apache-2.0 |
+| [resvg](https://github.com/linebender/resvg) | Pure-Rust SVG rendering engine with system font support | MPL-2.0 / Apache-2.0 |
+| [ico](https://github.com/mdsteele/rust-ico) | Multi-resolution Windows `.ico` icon encoder | MIT |
+| [hayro](https://github.com/LaurenzV/hayro) | Pure-Rust PDF rasterizer (`PDF → PNG/JPG/WebP` & inline previews) | Apache-2.0 |
+| [lopdf](https://github.com/J-F-Liu/lopdf) | PDF merge, split/page-range extraction, text extraction & PDF assembly | MIT |
+| [pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) | CommonMark Markdown parser & HTML generator | MIT |
+| [html2text](https://github.com/jugglerchris/rust-html2text) | HTML to readable plain-text extraction | MIT |
+| [calamine](https://github.com/tafia/calamine) | Pure-Rust spreadsheet reader (`XLSX`, `XLS`, `ODS`) | MIT |
+| [rust_xlsxwriter](https://github.com/jmcnamara/rust_xlsxwriter) | Pure-Rust Excel `.xlsx` writer | MIT / Apache-2.0 |
+| [serde](https://serde.rs/), [serde_json](https://github.com/serde-rs/json), [serde_yaml](https://github.com/dtolnay/serde-yaml), [toml](https://github.com/toml-rs/toml), [csv](https://github.com/BurntSushi/rust-csv) | High-speed structured data conversion (`CSV`, `JSON`, `YAML`, `TOML`) | MIT / Apache-2.0 |
+| [zip](https://github.com/zip-rs/zip2) & [quick-xml](https://github.com/tafia/quick-xml) | `ZIP`/`CBZ` archive handling, `DOCX` & `EPUB 3.0` XML containers | MIT |
+| [rayon](https://github.com/rayon-rs/rayon) | Work-stealing parallel batch file conversion | MIT / Apache-2.0 |
+| [clap](https://github.com/clap-rs/clap), [anyhow](https://github.com/dtolnay/anyhow), [dirs](https://github.com/soc/dirs-rs), [base64](https://github.com/marshallpierce/rust-base64), [trash](https://github.com/Byron/trash-rs), [winreg](https://github.com/gentoo90/winreg-rs), [tempfile](https://github.com/Stebalien/tempfile) | Headless JSON CLI, safe OS Recycle Bin / Trash, Windows `HKCU` context menus & test utilities | MIT / Apache-2.0 |
+
+### Frontend UI & Tooling
+
+| Library | Role in Reforma | License |
+| :--- | :--- | :--- |
+| [React 19](https://react.dev/) | Declarative user interface | MIT |
+| [TypeScript](https://www.typescriptlang.org/) | End-to-end type safety | Apache-2.0 |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Adaptive Microsoft Fluent 2, Apple HIG & GNOME Adwaita styling | MIT |
+| [Lucide (`lucide-react`)](https://lucide.dev/) | Clean open-source iconography | ISC |
+| [Vite](https://vite.dev/) & [Vitest](https://vitest.dev/) | Build toolchain & frontend unit testing | MIT |
+
+### Optional Local Power Engines (Tier 2 — Auto-Detected on Your Device)
+
+| Tool | Role When Installed Locally | License |
+| :--- | :--- | :--- |
+| [LibreOffice](https://www.libreoffice.org/) | Full local Office suite conversion (`DOCX`, `XLSX`, `PPTX`, `ODT`, `ODS`, `ODP` ↔ `PDF`) | MPL-2.0 |
+| [Pandoc](https://pandoc.org/) | Universal local document publishing (`DOCX`, `EPUB`, `RTF`, `ODT`, `RST`, `TEX`, `MD`, `HTML`) | GPL-2.0+ |
+| [Poppler](https://poppler.freedesktop.org/) | Optional high-DPI local PDF rendering & extraction utilities | GPL-2.0+ |
+
+---
+
+## Special Thank You
+
+A heartfelt thank you to every open-source maintainer who shares their work freely with the world, to every user who tests, shares, stars, or supports **SoftwareBrotherHood**, and to **GitHub** for empowering open-source developers everywhere with source hosting, Actions CI/CD, Releases, and GitHub Pages.
+
+```text
+                   ▄▄████████████▄▄
+               ▄██████████████████████▄
+             ▄█████▀▀████████████▀▀█████▄
+           ▄██████    ▀████████▀    ██████▄
+          ████████                  ████████
+         █████████                  █████████
+        █████████                    █████████
+        █████████                    █████████
+        █████████                    █████████
+         █████████                  █████████
+          ██████████▄▄          ▄▄██████████
+          ████▀▀████████▄▄  ▄▄██████████████
+           ▀███▄  ▀▀███        ███████████▀
+             ▀███▄▄  ▀▀        █████████▀
+               ▀███████        ███████▀
+                  ▀▀███        ███▀▀
+
+    ★  SPECIAL THANK YOU TO GITHUB & OPEN SOURCE  ♥
+     Crafted with gratitude by SoftwareBrotherHood
+      Reforma · Free Forever · 100% Local Offline
+```
