@@ -37,11 +37,15 @@ jobs:
         with:
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
       - name: Install Linux Tauri dependencies
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev libssl-dev rpm
 
       - run: npm ci
 
@@ -51,7 +55,14 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "Reforma v__VERSION__"
-          releaseBody: "100% local, privacy-first document, image, ebook, subtitle, archive, and data converter by SoftwareBrotherHood."
+          releaseBody: |
+            ## Reforma v__VERSION__ — by SoftwareBrotherHood
+
+            100% local, privacy-first document, image, PDF, e-book (EPUB), subtitle (SRT/VTT/ASS), archive (ZIP/CBZ), and spreadsheet/data converter with native **Microsoft Fluent 2 (Windows)**, **Apple HIG (macOS)**, and **GNOME Adwaita (Linux)** interfaces.
+
+            - **Website:** https://softwarebrotherhood.github.io/reforma/
+            - **Support SoftwareBrotherHood on Ko-fi:** https://ko-fi.com/softwarebrotherhood
+            - **Privacy Guarantee:** Zero cloud uploads, zero telemetry, MIT Open Source.
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
