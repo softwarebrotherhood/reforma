@@ -4,6 +4,7 @@
 > Built with **Tauri v2 (Rust + React/TypeScript)** with authentic **Microsoft Fluent 2 (Windows)**, **Apple HIG (macOS)**, and **GNOME Adwaita (Linux)** interfaces.
 
 <p align="left">
+  <a href="https://softwarebrotherhood.github.io/reforma"><img src="https://img.shields.io/badge/Website-reforma-0067C0?style=for-the-badge" alt="Official Website"></a>
   <a href="https://ko-fi.com/softwarebrotherhood"><img src="https://img.shields.io/badge/Donate%20on%20Ko--fi-Support%20SoftwareBrotherHood-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Donate on Ko-fi"></a>
   <a href="https://github.com/softwarebrotherhood/reforma/stargazers"><img src="https://img.shields.io/badge/Give%205%20Stars-GitHub-181717?style=flat-square&logo=github" alt="Star on GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0067C0?style=flat-square" alt="License: MIT"></a>

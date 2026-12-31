@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="reformaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0078D4"/>
+      <stop offset="100%" stop-color="#005A9E"/>
+    </linearGradient>
+    <linearGradient id="sheetFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF4FC"/>
+    </linearGradient>
+  </defs>
+  <!-- Crisp OS squircle tile -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#reformaBg)"/>
+  <!-- Back source document sheet -->
+  <rect x="114" y="108" width="188" height="240" rx="28" fill="#FFFFFF" fill-opacity="0.28"/>
+  <rect x="150" y="162" width="108" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="150" y="202" width="82" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.5"/>
+  <!-- Front reformed output card -->
+  <rect x="210" y="164" width="188" height="240" rx="28" fill="url(#sheetFront)"/>
+  <!-- Crisp mountain + sun media glyph inside front sheet -->
+  <circle cx="268" cy="236" r="22" fill="#0078D4"/>
+  <path d="M238 352 L286 286 L320 326 L342 298 L372 352 Z" fill="#0067C0"/>
+</svg>

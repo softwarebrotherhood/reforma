@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reforma — 100% Local Offline File Converter by SoftwareBrotherHood</title>
+    <meta
+      name="description"
+      content="Free, open-source, 100% local document, image, PDF, e-book, subtitle, archive, and data converter for Windows, macOS, and Linux. Zero cloud uploads, zero telemetry."
+    />
+    <meta property="og:title" content="Reforma — 100% Local Offline File Converter" />
+    <meta
+      property="og:description"
+      content="Convert images, PDFs, Office docs, EPUB e-books, SRT/VTT subtitles, ZIP archives, and spreadsheets offline with native Windows Fluent 2 & macOS Apple HIG design."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand">
+          <img src="assets/logo.svg" alt="Reforma logo" />
+          <span>Reforma</span>
+          <span class="brand-sub">by SoftwareBrotherHood</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#formats">Formats</a>
+          <a href="#menus">OS Menus</a>
+          <a href="#cli">CLI &amp; Agents</a>
+          <a href="#download">Download</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://github.com/softwarebrotherhood/reforma"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-star-compact"
+            title="Give Reforma 5 Stars on GitHub"
+          >
+            <span class="stars-inline">★★★★★</span>
+            <span>GitHub</span>
+          </a>
+          <a
+            href="https://ko-fi.com/softwarebrotherhood"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-donate"
+          >
+            ☕ Donate
+          </a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn icon-btn"
+            aria-label="Toggle dark and light theme"
+            title="Toggle Light / Dark mode"
+          >
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-head">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>MIT Open Source · 100% Offline · Zero Telemetry</span>
+            </div>
+            <h1>Convert documents, images &amp; data strictly on your device.</h1>
+            <p class="hero-lead">
+              Reforma is a lightweight (~8 MB) cross-platform desktop app built with Rust &amp;
+              Tauri v2. Native right-click menus, pure-Rust PDF rendering, instant target-size
+              shrinking, and zero cloud uploads.
+            </p>
+            <div class="hero-cta">
+              <a
+                id="hero-download-btn"
+                href="https://github.com/softwarebrotherhood/reforma/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg"
+              >
+                Download Reforma v0.2.0
+              </a>
+              <a
+                href="https://github.com/softwarebrotherhood/reforma"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-lg"
+              >
+                Source on GitHub
+              </a>
+            </div>
+            <div class="hero-meta">
+              Windows 10/11 (Fluent 2) · macOS Apple Silicon &amp; Intel (Apple HIG) · Linux
+              (Adwaita)
+            </div>
+          </div>
+
+          <!-- Interactive Native OS Style Preview -->
+          <div class="showcase-controls">
+            <div class="segmented" role="tablist" aria-label="Preview OS design">
+              <button type="button" class="os-switch active" data-target-os="fluent">
+                Windows · Fluent 2
+              </button>
+              <button type="button" class="os-switch" data-target-os="apple">
+                macOS · Apple HIG
+              </button>
+              <button type="button" class="os-switch" data-target-os="adwaita">
+                Linux · Adwaita
+              </button>
+            </div>
+          </div>
+
+          <div class="mock-window" id="mock-window" data-os="fluent">
+            <div class="mock-titlebar">
+              <div class="traffic-lights">
+                <span class="tl tl-red"></span>
+                <span class="tl tl-yellow"></span>
+                <span class="tl tl-green"></span>
+              </div>
+              <span style="font-weight: 600">Reforma</span>
+              <div class="win-controls">
+                <span>─</span><span>□</span><span>✕</span>
+              </div>
+            </div>
+
+            <div class="mock-body">
+              <!-- Sidebar -->
+              <div class="mock-sidebar">
+                <div>
+                  <div class="mock-nav-item active"><span>Convert</span><span class="mono">3</span></div>
+                  <div class="mock-nav-item"><span>Local Engines</span><span class="mono">3+2</span></div>
+                  <div class="mock-nav-item"><span>Menus &amp; Agents</span></div>
+                </div>
+                <div>
+                  <div class="mock-nav-item"><span>Settings</span></div>
+                  <div style="font-size: 11px; opacity: 0.6; padding: 6px 10px 0">
+                    Offline · v0.2.0
+                  </div>
+                </div>
+              </div>
+
+              <!-- Queue & Interactive Format Picker -->
+              <div class="mock-main">
+                <div class="mock-list">
+                  <div class="mock-row">
+                    <div>
+                      <div style="font-weight: 600">product-shot.png</div>
+                      <div class="mono" style="font-size: 11px; color: var(--text-muted)">
+                        4.2 MB · EXIF stripped
+                      </div>
+                    </div>
+                    <span class="mock-ext">png</span>
+                  </div>
+                  <div class="mock-row">
+                    <div>
+                      <div style="font-weight: 600">quarterly-report.pdf</div>
+                      <div class="mono" style="font-size: 11px; color: var(--text-muted)">
+                        12 pages · Pure-Rust Hayro
+                      </div>
+                    </div>
+                    <span class="mock-ext">pdf</span>
+                  </div>
+                  <div class="mock-row">
+                    <div>
+                      <div style="font-weight: 600">customers-2026.csv</div>
+                      <div class="mono" style="font-size: 11px; color: var(--text-muted)">
+                        184 KB · UTF-8 tabular
+                      </div>
+                    </div>
+                    <span class="mock-ext">csv</span>
+                  </div>
+                </div>
+
+                <div class="mock-dock">
+                  <div style="font-size: 11.5px; color: var(--text-secondary); margin-bottom: 6px">
+                    Try clicking a target format:
+                  </div>
+                  <div class="mock-chips" id="mock-chips">
+                    <button type="button" class="mock-chip selected" data-fmt="WEBP" data-note="Converted locally in 42 ms · 4.2 MB → 310 KB (-92%)">
+                      WEBP
+                    </button>
+                    <button type="button" class="mock-chip" data-fmt="PDF" data-note="Combined 3 items into 1 A4 PDF in 68 ms (pure Rust)">
+                      PDF
+                    </button>
+                    <button type="button" class="mock-chip" data-fmt="XLSX" data-note="Exported styled Excel workbook in 19 ms (zero Office needed)">
+                      XLSX
+                    </button>
+                    <button type="button" class="mock-chip" data-fmt="EPUB" data-note="Generated valid EPUB 3.0 e-book locally in 24 ms">
+                      EPUB
+                    </button>
+                    <button type="button" class="mock-chip" data-fmt="ZIP" data-note="Packed 3 files into compressed ZIP archive in 15 ms">
+                      ZIP
+                    </button>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                    <span style="font-size: 11.5px; color: var(--text-muted)">
+                      Saves alongside originals · 0 bytes uploaded
+                    </span>
+                    <button type="button" id="mock-convert-btn" class="btn btn-primary" style="padding: 6px 14px; font-size: 12.5px">
+                      Convert to WEBP
+                    </button>
+                  </div>
+                  <div class="mock-status" id="mock-status"></div>
+                </div>
+              </div>
+
+              <!-- Inspector -->
+              <div class="mock-inspector">
+                <div style="font-weight: 650; margin-bottom: 8px">Inspector</div>
+                <div class="mock-kv"><span>Quality</span><span class="mono">85%</span></div>
+                <div class="mock-kv"><span>Fit under</span><span class="mono">8 MB</span></div>
+                <div class="mock-kv"><span>Strip EXIF</span><span>On</span></div>
+                <div class="mock-kv"><span>Replace via Trash</span><span>Off</span></div>
+                <div class="mock-kv"><span>Engine</span><span class="mono">Native Rust</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Pillars -->
+      <section class="band" id="features">
+        <div class="container">
+          <div class="section-header">
+            <h2>Built like real desktop software.</h2>
+            <p>
+              No bloated 150 MB Chromium bundles, no cloud queues, and no generic SaaS skins.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <div class="card">
+              <h3>100% Local &amp; Private</h3>
+              <p>
+                Everything executes on your local CPU. Strips EXIF/GPS camera metadata by default,
+                supports safe Recycle Bin / Trash replace, and makes zero network requests.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Adaptive Native UI</h3>
+              <p>
+                Automatically renders Microsoft Fluent 2 on Windows 11, Apple HIG on macOS, and
+                GNOME Adwaita on Linux—synced to your real OS titlebar theme.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Two-Tier Engines</h3>
+              <p>
+                Tier 1 pure-Rust engines work out of the box in an ~8 MB installer. Auto-detects
+                local Pandoc &amp; LibreOffice (short-path hardened) for full Office suites.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Power-User Workflow</h3>
+              <p>
+                Remembers target formats per extension, reorders PDF merge queues, shrinks images to
+                exact KB/MB targets, previews outputs inline, and supports True Portable Mode.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Format Explorer -->
+      <section class="band" id="formats">
+        <div class="container">
+          <div class="section-header">
+            <h2>Unified format support, modular engines.</h2>
+            <p>
+              Convert across categories effortlessly—images to merged PDF, PDF pages to crisp PNG,
+              Markdown to EPUB, SRT subtitles to WebVTT, or CSV to styled Excel.
+            </p>
+          </div>
+
+          <div class="format-toolbar">
+            <div class="segmented" id="format-tabs">
+              <button type="button" class="active" data-cat="all">All</button>
+              <button type="button" data-cat="image">Images &amp; SVG</button>
+              <button type="button" data-cat="pdf">PDF</button>
+              <button type="button" data-cat="doc">Docs &amp; E-Books</button>
+              <button type="button" data-cat="media">Subtitles &amp; ZIP</button>
+              <button type="button" data-cat="data">Data &amp; Sheets</button>
+            </div>
+            <input
+              type="search"
+              id="format-search"
+              class="search-input"
+              placeholder="Filter formats (e.g. webp, epub, srt, xlsx)…"
+              aria-label="Filter supported formats"
+            />
+          </div>
+
+          <table class="format-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Input Formats</th>
+                <th>Output Formats</th>
+                <th>Engine</th>
+              </tr>
+            </thead>
+            <tbody id="format-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OS Menus & Quick Reforma -->
+      <section class="band" id="menus">
+        <div class="container">
+          <div class="section-header">
+            <h2>Right in your OS context menu &amp; system tray.</h2>
+            <p>
+              Convert files directly from File Explorer, Finder, or Linux file managers without
+              opening the main window—installed cleanly in user-space with zero admin rights.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <span class="tag">Windows 10 &amp; 11</span>
+              <h3 style="margin-top: 10px">Explorer Cascading Submenu</h3>
+              <p>
+                Registers tailored <code class="mono">Reforma ▸</code> submenus per file extension
+                under <code class="mono">HKCU</code> with 180ms multi-file selection batching and
+                one-click uninstall.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag">macOS</span>
+              <h3 style="margin-top: 10px">Finder Quick Actions</h3>
+              <p>
+                Installs native <code class="mono">.workflow</code> bundles inside
+                <code class="mono">~/Library/Services</code> plus Menu Bar quick-drop and global
+                <code class="mono">Cmd+Option+R</code> flyout.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag">Linux Desktops</span>
+              <h3 style="margin-top: 10px">Dolphin, Nautilus, Nemo &amp; Thunar</h3>
+              <p>
+                Auto-installs user-space service menus and scripts without <code class="mono">sudo</code>,
+                plus System Tray &amp; <code class="mono">Ctrl+Alt+R</code> Quick Reforma flyout.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLI & AI Agents -->
+      <section class="band" id="cli">
+        <div class="container">
+          <div class="section-header">
+            <h2>Scriptable JSON CLI &amp; 1-Click AI Agent Skill.</h2>
+            <p>
+              Connect Reforma directly to local coding agents (Antigravity, Claude Code, Codex,
+              Cursor) from Settings so your AI workflows convert files offline with structured JSON
+              results.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="code-card">
+              <div class="code-header">
+                <span class="mono">CLI Automation</span>
+                <button type="button" class="btn btn-star-compact copy-code-btn" data-copy="cli-snippet">
+                  Copy
+                </button>
+              </div>
+              <pre id="cli-snippet"><code># Inspect local engines &amp; capabilities
+reforma capabilities --json
+
+# Convert images to WebP locally
+reforma convert photo1.png photo2.png --to webp --json
+
+# Shrink image under 8 MB for Discord
+reforma convert raw.png --to jpg --target-size-kb 8000 --json
+
+# Combine scans into a single PDF
+reforma convert scan1.jpg scan2.jpg --to pdf --merge --json</code></pre>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between">
+              <div>
+                <span class="tag tag-tier1">1-Click Setup in App</span>
+                <h3 style="margin-top: 12px">Built for Modern AI Workflows</h3>
+                <p style="margin-bottom: 14px">
+                  Open <strong>Menus &amp; Agents</strong> inside Reforma to automatically detect
+                  existing agent skill folders (<code class="mono">~/.gemini/antigravity</code>,
+                  <code class="mono">~/.claude</code>, <code class="mono">~/.codex</code>,
+                  <code class="mono">~/.cursor</code>, <code class="mono">~/.agents</code>) and
+                  install <code class="mono">reforma/SKILL.md</code> in one click.
+                </p>
+                <p>
+                  Need zero-footprint portability on a USB drive? Drop an empty
+                  <code class="mono">reforma.portable</code> file beside the executable to activate
+                  <strong>True Portable Mode</strong>.
+                </p>
+              </div>
+              <div style="margin-top: 18px">
+                <a
+                  href="https://github.com/softwarebrotherhood/reforma#cli--ai-agent-automation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn"
+                >
+                  Read CLI Documentation →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Downloads -->
+      <section class="band" id="download">
+        <div class="container">
+          <div class="section-header">
+            <h2>Download Reforma</h2>
+            <p>
+              Free forever under the MIT License. All installers are compiled transparently via
+              GitHub Actions.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Windows 10 &amp; 11</h3>
+              <p style="margin-bottom: 16px">
+                Native Fluent 2 UI · ~8 MB NSIS Setup (<code class="mono">.exe</code>) &amp;
+                Enterprise <code class="mono">.msi</code>.
+              </p>
+              <a
+                href="https://github.com/softwarebrotherhood/reforma/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                style="width: 100%"
+              >
+                Download for Windows
+              </a>
+            </div>
+
+            <div class="card">
+              <h3>macOS</h3>
+              <p style="margin-bottom: 16px">
+                Native Apple HIG UI · Apple Silicon (<code class="mono">arm64</code>) &amp; Intel
+                (<code class="mono">x64</code>) <code class="mono">.dmg</code> bundles.
+              </p>
+              <a
+                href="https://github.com/softwarebrotherhood/reforma/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+                style="width: 100%"
+              >
+                Download for macOS
+              </a>
+            </div>
+
+            <div class="card">
+              <h3>Linux</h3>
+              <p style="margin-bottom: 16px">
+                Native GNOME Adwaita UI · <code class="mono">.AppImage</code>,
+                <code class="mono">.deb</code>, and <code class="mono">.rpm</code> packages.
+              </p>
+              <a
+                href="https://github.com/softwarebrotherhood/reforma/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+                style="width: 100%"
+              >
+                Download for Linux
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support SoftwareBrotherHood -->
+      <section class="band">
+        <div class="container">
+          <div class="support-box">
+            <h2 style="font-family: var(--font-display); margin: 0 0 10px; font-size: 28px; letter-spacing: -0.02em">
+              Support Free, Open-Source Software
+            </h2>
+            <p style="color: var(--text-secondary); max-width: 540px; margin: 0 auto">
+              Reforma is crafted by <strong>SoftwareBrotherHood</strong> with zero ads, zero
+              subscriptions, and zero tracking. If Reforma saves you time, your support helps us
+              keep building free privacy-first tools for everyone.
+            </p>
+            <div class="support-actions">
+              <a
+                href="https://ko-fi.com/softwarebrotherhood"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-donate btn-donate-xl"
+              >
+                ☕ Donate to SoftwareBrotherHood on Ko-fi
+              </a>
+              <a
+                href="https://github.com/softwarebrotherhood/reforma"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-star-compact"
+              >
+                <span class="stars-inline">★★★★★</span>
+                <span>Give 5 Stars on GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Reforma</strong> · Built by <strong>SoftwareBrotherHood</strong> · MIT License ·
+          100% Offline
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/softwarebrotherhood/reforma" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://github.com/softwarebrotherhood/reforma/releases" target="_blank" rel="noopener noreferrer">
+            Releases
+          </a>
+          <a href="https://github.com/softwarebrotherhood/reforma/issues" target="_blank" rel="noopener noreferrer">
+            Issues
+          </a>
+          <a href="https://ko-fi.com/softwarebrotherhood" target="_blank" rel="noopener noreferrer">
+            Ko-fi
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
